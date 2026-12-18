@@ -7,7 +7,7 @@ import React, { useContext } from 'react';
 import { toast } from "react-toastify";
 
 const ReadButton = ({ book }: { book: IBook}) => {
-    const { readBooks, setReadBooks } = useContext(BooksContext);
+    const { readBooks = [], setReadBooks = () => {} } = useContext(BooksContext);
     
     
     const handleReadBook = () => {

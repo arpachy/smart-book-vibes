@@ -7,7 +7,7 @@ import React, { useContext } from 'react';
 import { toast } from "react-toastify";
 
 const WishListButton = ({ book }: { book: IBook}) => {
-    const { wishlist, setWishlist } = useContext(BooksContext);
+    const { wishlist  = [], setWishlist = () => {}  } = useContext(BooksContext);
     
     
     const handleAddToWishlist = () => {
