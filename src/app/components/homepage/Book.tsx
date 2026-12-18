@@ -1,14 +1,17 @@
 import { IBook } from '@/types/books.type';
 import BookCard from '@/app/components/shared/BookCard';
-import fs from 'fs/promises';
-import path from 'path';
-import React from 'react';
 
 const getBooks = async (): Promise<IBook[]> => {
-    const filePath = path.join(process.cwd(), 'public', 'bookData.json');
-    const fileContent = await fs.readFile(filePath, 'utf-8');
-    return JSON.parse(fileContent);
-};
+    try{
+    const response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_BASE_URL}/bookData.json`, 
+     );
+      const data = await response.json();
+        return data;
+    } catch(error){
+        console.error("Error fetching books data: ", error);
+        return [];
+    }
+};        
 
 const Book = async () => {
     const booksData = await getBooks();

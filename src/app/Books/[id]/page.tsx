@@ -1,11 +1,10 @@
 
-
 import React from 'react';
 import page from '../page';
 import { IBook } from '@/types/books.type';
 import ReadButton from '@/app/components/bookDetail/ReadButton';
 import WishListButton from '@/app/components/bookDetail/WishListButton';
-
+import Image from 'next/image';
 interface IBookDetailsPageProps {
     params: Promise<{
         id: string;
@@ -13,11 +12,15 @@ interface IBookDetailsPageProps {
 }
 
 const getBooks = async () => {
-    const response = await fetch('http://localhost:3000/bookData.json', {
-        cache: 'no-store',
-    });
+  try {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_BASE_URL}/bookData.json`, 
+      );
     const data = await response.json();
     return data;
+   } catch(error){
+      console.error("Error fetching books data: ", error);
+    return[];
+    }
 };
 
 
@@ -31,10 +34,14 @@ const BookDetailsPage = async ({ params }: IBookDetailsPageProps) => {
 <div className="container mx-auto px-4 py-10">
   <div className="max-w-4xl mx-auto bg-white dark:bg-slate-900 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-800 overflow-hidden flex flex-col md:flex-row">
     <figure className="bg-slate-50 dark:bg-slate-800/60 p-6 flex items-center justify-center shrink-0">
-      <img
+      <Image 
         src={book.image}
         alt={book.bookName}
+        width={400}
+        height={600}
+        priority
         className="w-64 h-96 object-cover rounded-xl shadow-lg hover:scale-[1.02] transition-transform duration-300"
+       
       />
     </figure>
 

@@ -34,7 +34,7 @@ const Banner = () => {
 
             <div className="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
               <Link
-                href="/Books"
+                href={`${process.env.NEXT_PUBLIC_SERVER_BASE_URL}/Books`}
                 className="group inline-flex items-center gap-2 px-6 py-2.5 text-sm font-semibold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
               >
                 View the list

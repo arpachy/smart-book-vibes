@@ -4,6 +4,7 @@ import { BooksContext } from "@/content/BooksContext";
 import { IBook } from "@/types/books.type";
 import Link from "next/link";
 import React, { useContext, useState } from "react";
+import Image from "next/image";
 
 type SortField = "rating" | "pages" | "year";
 
@@ -15,17 +16,35 @@ const tagPalette = [
 ];
 
 const ModernBookRow = ({ book }: { book: IBook }) => {
+  const [imgFailed, setImgFailed] = useState(false);
+
   return (
     <article className="group relative bg-white/95 rounded-2xl border border-slate-200/90 p-4 sm:p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-400/60 hover:shadow-[0_14px_34px_-12px_rgba(15,23,42,0.18)] flex flex-col sm:flex-row gap-5 sm:gap-6 items-start sm:items-center">
       {/* Book Cover */}
       <div className="relative w-full sm:w-36 h-44 sm:h-40 shrink-0 rounded-xl bg-gradient-to-br from-[#0f172a]/10 via-slate-200/80 to-emerald-500/10 flex items-center justify-center p-3 overflow-hidden">
-        <div className="relative z-10 h-32 aspect-[2/3] rounded-r-md rounded-l-xs shadow-[6px_10px_18px_rgba(15,23,42,0.28)] group-hover:scale-105 group-hover:-rotate-1 transition-transform duration-300 overflow-hidden bg-slate-200">
+        <div className="relative z-10 h-32 aspect-[2/3] rounded-r-md rounded-l-xs shadow-[6px_10px_18px_rgba(15,23,42,0.28)] group-hover:scale-105 group-hover:-rotate-1 transition-transform duration-300 overflow-hidden bg-slate-200 flex items-center justify-center">
           <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-r from-black/35 via-white/20 to-transparent z-20 pointer-events-none" />
-          <img
-            src={book.image}
-            alt={book.bookName}
-            className="w-full h-full object-cover"
-          />
+          {imgFailed || !book.image ? (
+            <div className="w-full h-full bg-[#0f172a] text-slate-100 flex flex-col items-center justify-center p-2 text-center">
+              <span className="text-[9px] uppercase tracking-widest text-emerald-300 font-semibold">
+                No Cover
+              </span>
+              <span className="text-[11px] font-bold mt-1 line-clamp-3">
+                {book.bookName}
+              </span>
+            </div>
+          ) : (
+            <Image
+              src={book.image}
+              alt={book.bookName}
+              width={180}
+              height={260}
+              unoptimized
+              referrerPolicy="no-referrer"
+              onError={() => setImgFailed(true)}
+              className="w-full h-full object-cover"
+            />
+          )}
         </div>
       </div>
 
@@ -90,13 +109,11 @@ const ModernBookRow = ({ book }: { book: IBook }) => {
             </span>
           </div>
 
-          <Link href={`/Books/${book.bookId}`}>
-            <button
-              type="button"
-              className="btn btn-sm rounded-xl bg-[#0f172a] hover:bg-emerald-500 text-white hover:text-[#0f172a] border-0 px-4 font-semibold shadow-sm transition-colors"
-            >
-              Read Details →
-            </button>
+          <Link
+            href={`/Books/${book.bookId}`}
+            className="btn btn-sm rounded-xl bg-[#0f172a] hover:bg-emerald-500 text-white hover:text-[#0f172a] border-0 px-4 font-semibold shadow-sm transition-colors"
+          >
+            Read Details →
           </Link>
         </div>
       </div>
@@ -115,13 +132,11 @@ const ModernEmptyState = ({
     <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/90 py-14 px-6 text-center">
       <p className="text-base font-bold text-slate-800">{title}</p>
       <p className="text-sm text-slate-500 mt-1 max-w-sm mx-auto">{subtitle}</p>
-      <Link href="/" className="inline-block mt-5">
-        <button
-          type="button"
-          className="btn btn-sm rounded-xl bg-[#0f172a] hover:bg-emerald-500 text-white hover:text-[#0f172a] border-0 px-5 font-semibold shadow-sm transition-colors"
-        >
-          Browse Library
-        </button>
+      <Link
+        href="/"
+        className="inline-block mt-5 btn btn-sm rounded-xl bg-[#0f172a] hover:bg-emerald-500 text-white hover:text-[#0f172a] border-0 px-5 font-semibold shadow-sm transition-colors"
+      >
+        Browse Library
       </Link>
     </div>
   );
@@ -178,7 +193,6 @@ const ListedBook = () => {
           defaultChecked
         />
         <div className="tab-content border border-slate-200/80 bg-[#f8fafc]/95 backdrop-blur-sm rounded-b-2xl rounded-tr-2xl p-4 sm:p-6 shadow-lg">
-          {/* Sort Bar below the tab header */}
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-100/90 px-4 py-2.5">
             <span className="text-xs font-semibold text-slate-700">
               Showing {sortedReadBooks.length} read{" "}
@@ -219,7 +233,6 @@ const ListedBook = () => {
           aria-label={`Wishlist Books (${wishlist.length})`}
         />
         <div className="tab-content border border-slate-200/80 bg-[#f8fafc]/95 backdrop-blur-sm rounded-b-2xl rounded-tr-2xl p-4 sm:p-6 shadow-lg">
-          {/* Sort Bar below the tab header */}
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-100/90 px-4 py-2.5">
             <span className="text-xs font-semibold text-slate-700">
               Showing {sortedWishlist.length} wishlist{" "}

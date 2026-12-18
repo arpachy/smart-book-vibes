@@ -20,7 +20,11 @@ const Book = () => {
   useEffect(() => {
     const loadBooks = async () => {
       try {
-        const res = await fetch("/bookData.json", { cache: "no-store" });
+        const baseUrl = process.env.NEXT_PUBLIC_SERVER_BASE_URL || "";
+        const res = await fetch(`${baseUrl}/bookData.json`, { cache: "no-store" });
+        if (!res.ok) {
+          throw new Error(`Failed to fetch bookData.json: ${res.status}`);
+        }
         const data = await res.json();
         setBooksData(Array.isArray(data) ? data : []);
       } catch (err) {
@@ -96,6 +100,7 @@ const Book = () => {
                           alt={book.bookName}
                           height={260}
                           width={180}
+                          unoptimized
                           onError={() =>
                             setBrokenIds((prev) => ({
                               ...prev,

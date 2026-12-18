@@ -1,4 +1,5 @@
 import { IBook } from '@/types/books.type';
+import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
@@ -25,10 +26,10 @@ const BookCard = ({ book }: BookCardProps) => {
 
                     <div className="relative z-10 h-52 aspect-[2/3] rounded-r-md rounded-l-sm shadow-[8px_12px_20px_rgba(0,0,0,0.22)] group-hover:scale-105 group-hover:-rotate-1 transition-transform duration-300 overflow-hidden bg-base-300">
                         <div className="absolute inset-y-0 left-0 w-2 bg-gradient-to-r from-black/30 via-white/20 to-transparent z-20 pointer-events-none" />
-                        <img
+                        <Image priority
                             src={book.image}
                             alt={book.bookName}
-                            height={200}
+                            height={600}
                             width={400}
                             className="w-full h-full object-cover"
                         />
