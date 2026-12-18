@@ -1,10 +1,12 @@
 <div align="center">
 
+<img src="./public/homePage.png" alt="Book Vibe Home Page" width="100%" />
+
 # 📚 Book Vibe
 
 A modern book discovery and reading-list web application built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, and **DaisyUI**.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Website-10b981?style=for-the-badge&logo=vercel&logoColor=white)]()
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Website-10b981?style=for-the-badge&logo=vercel&logoColor=white)](YOUR_LIVE_WEBSITE_URL)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-Source_Code-0f172a?style=for-the-badge&logo=github&logoColor=white)](https://github.com/arpachy/book-vibe-nextjs)
 
 </div>
@@ -12,7 +14,7 @@ A modern book discovery and reading-list web application built with **Next.js (A
 ---
 
 ## 🌐 Live Preview
-👉 **[Click here to explore the live website]([https://smart-book-vibes-ztru.vercel.app/])**
+👉 **https://smart-book-vibes-ztru.vercel.app/**
 
 ---
 
