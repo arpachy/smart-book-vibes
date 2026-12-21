@@ -36,6 +36,44 @@ A modern book discovery and reading-list web application built with **Next.js (A
 * **State Management:** React Context API + `localStorage`
 * **Notifications:** React Toastify
 
+## 📁 Project Structure
+
+```text
+smart-book-vibes/
+│
+├── public/
+│   └── (Static assets and images)
+│
+├── src/
+│   ├── app/
+│   │   ├── Books/
+│   │   │   └── [bookId]/
+│   │   │       └── page.tsx
+│   │   │
+│   │   ├── listedBook/
+│   │   │   └── page.tsx
+│   │   │
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   └── globals.css
+│   │
+│   ├── components/
+│   │   └── (Reusable UI components)
+│   │
+│   ├── context/
+│   │   └── (Books Context)
+│   │
+│   └── types/
+│       └── (TypeScript interfaces)
+│
+├── .gitignore
+├── eslint.config.mjs
+├── next.config.ts
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+└── README.md
+```
 ## 🚀 Run Locally
 
 ```bash
